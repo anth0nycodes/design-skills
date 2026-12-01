@@ -15,10 +15,10 @@ npx skills@latest add anth0nycodes/design-skills
 Option 2, in Claude Code, install it as a plugin:
 
 ```
-/plugin install anthony --marketplace anth0nycodes/design-skills
+/plugin install design-skills --marketplace anth0nycodes/design-skills
 ```
 
-Plugin skills are namespaced, so they're called as `/anthony:ui-clone`. Claude also picks them up automatically when a request matches.
+Plugin skills are namespaced, so they're called as `/design-skills:ui-clone`. Claude also picks them up automatically when a request matches.
 
 ## Reference
 
