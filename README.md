@@ -36,7 +36,7 @@ skills/
     SKILL.md                     # the skill
     references/
       browser-setup.md           # installing and connecting browser-use / browser-harness
-      mistakes-log.md            # template + seed entries for the per-repo mistakes log
+      mistakes-log.md            # template + starter entries for the per-repo mistakes log
     scripts/
       rect-tree.js               # dumps a diffable tree of element rects and styles
 ```

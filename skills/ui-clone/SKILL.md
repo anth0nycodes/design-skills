@@ -37,32 +37,39 @@ Save screenshots of every captured state into the project (e.g. a `reference/` f
 
 ## 4. Interactions and microinteractions
 
-For each interactive element in scope, test and record:
+Every interactive element in scope behaves the same as the original. For each one, work through the kinds of interaction it supports. Common ones include:
 
-- **Click and second click**: does a second click close, toggle, or deselect? Is there a selected/pressed style while open?
-- **Hover and focus**: hover styles, focus rings (including focus rings that appear after a mouse click), cursor changes.
-- **Tooltips**: copy, side and alignment, offset, open delay, arrow, and the breakpoints where they're hidden.
-- **Open/close layers** (popovers, menus, selects, dialogs, sheets): what an outside click does (some layers only close and swallow the click; others close and let it reach the target), Esc, clicking another trigger while one is open, and whether the layer keeps its state when reopened.
-- **Expand/collapse, tabs, toggles, segmented controls**: active styles, which content swaps, scroll position.
-- **Drag, scrub, sliders, carousels**: what updates live while dragging, snapping, step sizes, keyboard keys (arrows, Home/End).
-- **Keyboard**: Tab order, Enter/Space, Esc, arrow keys.
-- **Animations**: both enter and exit, with the real durations and easing read from the stylesheet (not guessed). Layers should stay mounted until their exit animation finishes.
-- **Layout stability**: nothing shifts on hover or selection; reserve space for hover-only elements.
-- **What each control actually does**: labels and accessible names can be misleading (a button named "Change" might delete). Trigger anything destructive with the file picker intercepted (`Page.setInterceptFileChooserDialog`) and be ready to restore state.
-- **Validation and limits**: max counts, minimums, disabled states and the messages that explain them.
+- **Pointer:** click, repeated click, double click, long press, right click.
+- **Hover and focus:** styles, cursor, and anything that appears, hides, or moves.
+- **Showing and hiding:** opening, closing, expanding, collapsing, dismissing (outside click, escape, another trigger), and what's kept when it shows again.
+- **Selection and state:** selecting, deselecting, toggling, switching, multi-select, disabled and read-only states.
+- **Direct manipulation:** dragging, scrubbing, resizing, scrolling, swiping, snapping.
+- **Keyboard:** focus order and every key the element responds to.
+- **Input and validation:** typing, limits, errors, helper messages, and what enables or blocks an action.
+- **Motion:** every transition in both directions, with real durations and easing.
+- **Feedback:** loading, progress, success, empty, and error states.
+
+For each, record what the original does, including the less obvious cases:
+
+- what happens on a repeat action
+- what happens when another action happens at the same time
+- what else on the page changes as a result
+- what the control actually does, which may differ from its label
+
+Test anything that might change real data in a way that can't cause harm, and undo it afterwards.
 
 ## 5. Responsiveness (required)
 
-Capture the in-scope part at every breakpoint, not just desktop. A good default set is 375, 430, 640, 768, 924, 1024, 1280 and 1440px wide, with mobile and touch emulation (`mobile: true`, `Emulation.setTouchEmulationEnabled`) below the tablet breakpoint. Test interactions there with taps, not only clicks.
+The in-scope part matches the original at every screen size it supports, not just the one you started at.
 
-At each width, look for anything that changes:
-
-- **Layout**: stacking, panels that move or become fixed, columns, spacing, sticky regions.
-- **Components**: popovers that become bottom sheets, toggles that become selects, nav that becomes a menu, elements that appear or disappear.
-- **Content**: shortened labels, hidden fields, different copy, fewer or more items.
-- **Behavior**: controls that measure whether they fit and swap themselves, actions that overflow into a "more" menu, different gestures.
-
-Find the exact breakpoints from the class names (e.g. `md:`, `max-md:`, `min-[925px]:`) rather than by trial and error.
+- **Find the breakpoints** from the original itself (its styles, media queries, or layout code) rather than guessing. Check each range between them, plus widths just either side of each breakpoint.
+- **Match the device:** emulate the input type for each size (touch on phones and tablets, pointer on desktop) and interact the way that device would.
+- **At each size, look for anything that changes:**
+  - layout and spacing
+  - which components appear, and which component handles a job
+  - content and copy
+  - behavior, including things that adapt to the space they have
+- **Do the full pass from sections 3 and 4 at each size**, not just a screenshot.
 
 ## 6. Build
 
