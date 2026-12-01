@@ -1,0 +1,15 @@
+{
+  "name": "anth0nycodes",
+  "description": "Anthony's skills for designers and engineers.",
+  "owner": {
+    "name": "Anthony",
+    "url": "https://github.com/anth0nycodes"
+  },
+  "plugins": [
+    {
+      "name": "anthony",
+      "source": "./",
+      "description": "Agent skills for design work."
+    }
+  ]
+}
