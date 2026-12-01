@@ -6,19 +6,19 @@ Agent skills for design work.
 
 ## Install
 
-Option 1:
+Option 1, as standalone skills (ex: `/ui-clone`):
 
 ```bash
 npx skills@latest add anth0nycodes/design-skills
 ```
 
-Option 2, in Claude Code, install it as a plugin:
+Option 2, in Claude Code, as a plugin (namespaced, ex: `/design-skills:ui-clone`):
 
 ```
 /plugin install design-skills --marketplace anth0nycodes/design-skills
 ```
 
-Plugin skills are namespaced, so they're called as `/design-skills:ui-clone`. Claude also picks them up automatically when a request matches.
+Either way, Claude also picks the skills up automatically when a request matches.
 
 ## Reference
 
