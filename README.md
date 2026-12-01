@@ -1,42 +1,29 @@
-# anthony-design-kit
+![design-skills](assets/banner.png)
 
-Personal agent skills for design work. Each skill is a folder under `skills/` with a `SKILL.md` (YAML frontmatter with `name` and `description`, then instructions) and any supporting files it links to.
+# design-skills
 
-## Skills
-
-| Skill | What it does |
-| --- | --- |
-| [`ui-clone`](skills/ui-clone/SKILL.md) | Recreates an existing web UI 1:1 (layout, styling, interactions, microinteractions, every breakpoint) by inspecting the live page in your own browser. Copies only the part you name; the rest is mock UI with basic interactivity. |
+Agent skills for design work.
 
 ## Install
 
-**Claude Code**: copy (or symlink) a skill folder into your skills directory:
+Option 1:
 
 ```bash
-# all projects
-cp -R skills/ui-clone ~/.claude/skills/
-
-# one project
-cp -R skills/ui-clone <project>/.claude/skills/
+npx skills@latest add anth0nycodes/design-skills
 ```
 
-**Codex and other agents that read skill folders**: copy the folder into that agent's skills directory (e.g. `~/.codex/skills/`).
-
-**Other agents**: point the agent at the skill's `SKILL.md` (for example from `AGENTS.md`) and keep the folder's relative links intact.
-
-## Requirements
-
-`ui-clone` drives your own logged-in Chrome with [browser-use / browser-harness](https://github.com/browser-use/browser-harness). The skill checks for it and links to the install guide if it's missing; see [skills/ui-clone/references/browser-setup.md](skills/ui-clone/references/browser-setup.md).
-
-## Layout
+Option 2, in Claude Code, install it as a plugin:
 
 ```
-skills/
-  ui-clone/
-    SKILL.md                     # the skill
-    references/
-      browser-setup.md           # installing and connecting browser-use / browser-harness
-      mistakes-log.md            # template + starter entries for the per-repo mistakes log
-    scripts/
-      rect-tree.js               # dumps a diffable tree of element rects and styles
+/plugin install design-skills --marketplace anth0nycodes/design-skills
 ```
+
+Plugin skills are namespaced, so they're called as `/design-skills:ui-clone`. Claude also picks them up automatically when a request matches.
+
+## Reference
+
+- [`ui-clone`](skills/ui-clone): recreates an existing web UI 1:1 from the live page.
+
+## License
+
+[MIT](LICENSE)

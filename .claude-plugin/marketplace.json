@@ -1,0 +1,15 @@
+{
+  "name": "design-skills",
+  "description": "Agent skills for design work.",
+  "owner": {
+    "name": "anth0nycodes",
+    "url": "https://github.com/anth0nycodes"
+  },
+  "plugins": [
+    {
+      "name": "design-skills",
+      "source": "./",
+      "description": "Agent skills for design work."
+    }
+  ]
+}
