@@ -1,42 +1,37 @@
 # Browser setup
 
-The clone is captured from the user's own logged-in browser, so the agent sees the same account, data, and feature flags. This uses [browser-use / browser-harness](https://github.com/browser-use/browser-harness), which drives the user's Chrome over the Chrome DevTools Protocol (CDP).
+The capture and compare scripts run headless Chrome by themselves. A real browser is only needed for two things:
 
-## Check whether it's installed
+- **Logged-in pages**, so the capture sees the user's account, data and feature flags.
+- **Checks the scripts can't make**: keyboard, drag and swipe, typing, and watching animation timing in a foregrounded tab.
 
-```bash
-browser-use --doctor
-```
+## Logged-in pages
 
-If the command isn't found, install it using the official guide, which covers each agent:
+Use one of these; never ask the user for a password.
 
-**https://github.com/browser-use/browser-harness/blob/main/install.md**
+**Attach to the user's own Chrome** (`--cdp`). The scripts open their own tab in the user's browser, so it has their cookies, and close it when done.
 
-The guide covers:
-
-- **Claude Code and Codex**: install the CLI and register its skill. The README's setup prompt is: install with `uv tool install browser-use`, run `browser-use skill install`, then connect it to the browser.
-- **Cursor and other MCP clients**: add an MCP server that runs `uvx browser-use --cli-mcp`.
-- **Other agents**: install `browser-harness` and register a skill whose body is the output of `browser-harness skill`.
-
-Always follow the current guide rather than these summaries; commands change.
-
-## Connect to the user's Chrome
-
-- Chrome needs remote debugging allowed: open `chrome://inspect/#remote-debugging` and tick "Allow remote debugging for this browser instance", or approve the "Allow remote debugging?" prompt.
-- On macOS, `browser-use mac-approve` (or `browser-harness mac-approve`) can approve the prompt if the terminal app has Accessibility permission.
-- Verify with:
+- In Chrome, open `chrome://inspect/#remote-debugging` and tick "Allow remote debugging for this browser instance", or approve the "Allow remote debugging?" prompt when the script connects.
+- Pass the address Chrome shows there, usually:
 
 ```bash
-browser-use <<'PY'
-print(page_info())
-PY
+node capture.mjs <url> --cdp http://127.0.0.1:9222
 ```
 
-## Habits that keep captures reliable
+**Or save a storage state** (`--storage`). Ask the user to sign in in a browser the scripts launch, then save its cookies:
 
-- Open your own tab (`new_tab(url)`) instead of using the user's tabs, and close it when done.
-- Bring the tab to the front (`activate_tab`) before testing popovers or animations; background tabs may not render or may dismiss layers.
-- Pin the viewport with `Emulation.setDeviceMetricsOverride` and clear it with `Emulation.clearDeviceMetricsOverride` when done.
-- For phone widths, also enable `Emulation.setTouchEmulationEnabled` and use touch events.
-- To test file inputs without opening the OS picker, enable `Page.setInterceptFileChooserDialog` and check for the `Page.fileChooserOpened` event; upload test files with `upload_file(selector, path)`.
-- CSS `:hover` may not apply under emulation. Read hover styles from the class names when you can't trigger them.
+```bash
+npx --prefix <this skill>/scripts playwright codegen --save-storage=.ui-clone/auth.json <login url>
+node capture.mjs <url> --storage .ui-clone/auth.json
+```
+
+`.ui-clone/auth.json` holds the user's session: keep it out of commits and delete it when the clone is done.
+
+## Hands-on checks
+
+Use any browser tool available (a built-in browser, Chrome via an extension, or [browser-use / browser-harness](https://github.com/browser-use/browser-harness) on the user's Chrome). Habits that keep checks reliable:
+
+- Open your own tab instead of using the user's tabs, and close it when done.
+- Bring the tab to the front before testing popovers or animations; background tabs may not render, may pause animation frames, or may dismiss layers.
+- For phone widths, emulate touch and use touch events.
+- To test file inputs, use synthetic files (see the skill), never the user's own.
